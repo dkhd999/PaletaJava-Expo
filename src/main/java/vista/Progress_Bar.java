@@ -76,19 +76,25 @@ public class Progress_Bar extends javax.swing.JFrame {
 
     private void btnIniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarActionPerformed
         // TODO add your handling code here:
-        for ( int i = 0; i <= 100; i++){
-            pgb.setValue(i);
+//        for (int i = 0; i <= 100; i++) {
+//            pgb.setValue(i);
+//        }
+
+    Thread t1 = new Thread() {
+            @Override
+            public void run() {
+                while (pgb.getValue() <= 100) {
+                    pgb.setValue(pgb.getValue() + 10);
+                    try {
+                        Thread.sleep(500);
+                    } catch (InterruptedException ex) {
+                        System.getLogger(Progress_Bar.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+
+                    }
+                }
             }
-        
-        Thread t1 = new Thread();{
-        try{
-            Thread.sleep(500);
-            } catch (InterruptedException ex) {
-                System.getLogger(Progress_Bar.class.getName()).log(System.Logger.Level.ALL, ex);
-                
-            }
-            
-        }
+        };
+        t1.start();
     }//GEN-LAST:event_btnIniciarActionPerformed
 
     /**
