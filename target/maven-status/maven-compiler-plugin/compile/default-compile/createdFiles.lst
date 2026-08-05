@@ -1,5 +1,7 @@
+controlador\ConexionBDD.class
 vista\Progress_Bar.class
 vista\button.class
-controlador\ConexionBDD.class
+vista\Jtable.class
 vista\Progress_Bar$1.class
+vista\CheckBox.class
 com\mycompany\paletajava\PaletaJava.class
